@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h1>Analytics</h1>
+ 
+  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:20px 0">
+    {% for label, value in [("Verified votes", votes),
+                            ("Revenue", "GH₵%.2f" | format(revenue)),
+                            ("Successful payments", count)] %}
+    <div class="card" style="margin:0; flex:1; min-width:150px">
+      {{ label }}<h2 style="margin:0">{{ value }}</h2>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div id="charts"></div>
+</section>
+<a href="{{ url_for('dashboard') }}">Back to dashboard</a>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  // Colour-blind-friendly colours for separate groups
+  const groups = ["#0072B2", "#E69F00", "#009E73", "#CC79A7",
+                  "#D55E00", "#56B4E9", "#7A5195", "#666666"];
+  const status = { success: "#009E73", pending: "#E69F00", failed: "#D55E00",
+                   abandoned: "#666666", refunded: "#0072B2" };
+
+  // t = 0 gives light wine, t = 1 gives deep wine
+  const wine = t => `rgb(${Math.round(214 - 140 * t)}, ${Math.round(160 - 140 * t)}, ${Math.round(174 - 135 * t)})`;
+
+  for (const c of {{ charts | tojson }}) {
+    let colours = "#72243D";
+    if (c.title === "Votes by category")
+      colours = c.labels.map((_, i) => groups[i % groups.length]);
+    if (c.title === "Payment status")
+      colours = c.labels.map(s => status[s] || "#7A5195");
+    if (c.title.startsWith("Purchases"))          // ordered sizes
+      colours = c.labels.map((_, i) => wine(i / (c.labels.length - 1)));
+    if (c.title.startsWith("Votes by hour")) {    // darker = more votes
+      const max = Math.max(1, ...c.values);
+      colours = c.values.map(v => wine(v / max));
+    }
+
+    const sideways = c.title === "Votes by category";
+    const unit = c.title === "Payment status" ? "Payments"
+               : c.title.startsWith("Purchases") ? "Purchases" : "Votes";
+    const valueAxis = { beginAtZero: true, ticks: { precision: 0 },
+                        title: { display: true, text: unit } };
+
+    const box = document.createElement("div");
+    box.className = "card";
+    box.style.maxWidth = "100%";
+    box.innerHTML = "<h3>" + c.title + "</h3><canvas></canvas>";
+    document.getElementById("charts").appendChild(box);
+
+    new Chart(box.querySelector("canvas"), {
+      type: c.type,
+      data: { labels: c.labels, datasets: [{ label: unit, data: c.values,
+              backgroundColor: colours, borderColor: "#72243D",
+              borderWidth: c.type === "line" ? 2 : 0 }] },
+      options: { indexAxis: sideways ? "y" : "x",
+                 plugins: { legend: { display: false } },
+                 scales: sideways ? { x: valueAxis } : { y: valueAxis } }
+    });
+  }
+</script>
+{% endblock %}

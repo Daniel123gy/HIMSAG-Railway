@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <div class="card">
+    <img src="{{ url_for('static', filename='uploads/' + person.photo if person.photo else 'images/logo.jpg') }}" alt="{{ person.name }}">
+    <h1>{{ person.name }}</h1>
+    <p>{{ person.category }}<br>Code: {{ person.code }}</p>
+  </div>
+  {% for message in get_flashed_messages() %}<p><strong>{{ message }}</strong></p>{% endfor %}
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <p>Number of votes (GH₵1 = 1 vote)<br>
+      <input id="votes" name="votes" type="number" min="1" step="1" value="1" required></p>
+    <p>You are buying <strong id="count">1</strong> vote(s)</p>
+    <button class="button">Proceed to payment</button>
+  </form>
+</section>
+<script>
+  // JavaScript: update the count as the voter types
+  document.getElementById("votes").addEventListener("input", function () {
+    document.getElementById("count").textContent = this.value || 0;
+  });
+</script>
+{% endblock %}

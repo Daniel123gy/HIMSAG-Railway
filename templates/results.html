@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .row { display: flex; gap: 10px; align-items: center; margin: 14px 0; text-align: left; }
+  .row img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  .info { flex: 1; min-width: 0; }
+  .track { background: #F4ECEE; border-radius: 8px; overflow: hidden; }
+  .bar { height: 16px; border-radius: 8px; animation: grow .9s ease-out; }
+  @keyframes grow { from { width: 0; } }
+</style>
+<section>
+  <h1>Results</h1>
+  <p>{{ voting_status() }}. Refresh the page to update.</p>
+
+  {% for g in groups %}
+  {% set total = g.people | sum(attribute='votes') %}
+  {% set top = g.people | selectattr('position', 'equalto', 1) | selectattr('votes') | list | length %}
+  {% set others = g.people | length - top %}
+  <details>
+    <summary>{{ g.name }}<br>Leading: {{ g.leader }}</summary>
+    <p><strong>{{ total }}</strong> vote(s) in this category</p>
+
+    {% for p in g.people %}
+      {% set share = (p.votes * 100 / total) if total else 0 %}
+      {% if p.position == 1 and p.votes > 0 %}
+        {% set colour = '#C6A13B' %}
+      {% else %}
+        {# 0 = deep wine, 1 = light wine #}
+        {% set t = (loop.index0 - top) / ([others - 1, 1] | max) %}
+        {% set colour = 'rgb(%d,%d,%d)' | format(74 + 127 * t, 20 + 115 * t, 39 + 115 * t) %}
+      {% endif %}
+      <div class="row">
+        <img src="{{ url_for('static', filename='uploads/' + p.photo if p.photo else 'images/logo.jpg') }}" alt="">
+        <div class="info">
+          <strong>{{ p.position }}. {{ p.name }}</strong><br>
+          <div class="track">
+            <div class="bar" style="width: {{ share }}%; background: {{ colour }};"></div>
+          </div>
+          <small>{{ p.votes }} vote(s) · {{ '%.1f' | format(share) }}%</small>
+        </div>
+      </div>
+    {% else %}
+      <p>No nominees yet.</p>
+    {% endfor %}
+  </details>
+  {% endfor %}
+</section>
+{% endblock %}

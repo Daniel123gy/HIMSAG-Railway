@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  {% if payment and payment.status == "success" %}
+    <h1>Thank you!</h1>
+    <p>{{ payment.votes }} vote(s) confirmed.</p>
+    <p>Reference: {{ payment.reference }}</p>
+  {% else %}
+    <h1>Payment not confirmed yet</h1>
+    <p>If you approved it, please don't pay again. Refresh this page in a few minutes.</p>
+    <p>No votes have been added. If money left your account, contact the organisers.</p>
+  {% endif %}
+  <a class="button" href="{{ url_for('nominees') }}">Back to nominees</a>
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h1>Nominees</h1>
+  <input id="search" type="search" placeholder="Search name or code"
+         aria-label="Search nominees" style="width:100%">
+  <p>Tap a category to open or close it.</p>
+  <p id="none" hidden>No nominee found.</p>
+  {% for category in categories %}
+  {% set group = nominees | selectattr('category', 'equalto', category) | list %}
+  <details>
+    <summary>{{ category }} ({{ group | length }})</summary>
+    {% for person in group %}
+    <article class="card" data-search="{{ person.name }} {{ person.code }}">
+      <img src="{{ url_for('static', filename='uploads/' + person.photo if person.photo else 'images/logo.jpg') }}" alt="{{ person.name }}">
+      <h3>{{ person.name }}</h3>
+      <p>Code: {{ person.code }}</p>
+      <a class="button" href="{{ url_for('vote', code=person.code) }}">Vote</a>
+    </article>
+    {% else %}
+    <p>No nominees yet.</p>
+    {% endfor %}
+  </details>
+  {% endfor %}
+</section>
+<script>
+  document.getElementById("search").addEventListener("input", function () {
+    const words = this.value.trim().toLowerCase();
+    let total = 0;
+    for (const group of document.querySelectorAll("details")) {
+      let found = 0;
+      for (const card of group.querySelectorAll(".card")) {
+        card.hidden = !card.dataset.search.toLowerCase().includes(words);
+        if (!card.hidden) found++;
+      }
+      group.hidden = words !== "" && found === 0;
+      group.open = words !== "" && found > 0;
+      total += found;
+    }
+    document.getElementById("none").hidden = words === "" || total > 0;
+  });
+</script>
+{% endblock %}

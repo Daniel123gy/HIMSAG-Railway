@@ -1,0 +1,8 @@
+.env
+venv/
+*.db
+backup-*
+photos-*
+static/uploads/
+__pycache__/
+*.sql

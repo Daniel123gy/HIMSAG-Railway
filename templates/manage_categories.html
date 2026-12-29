@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h1>Manage categories</h1>  
+  {% for message in get_flashed_messages() %}<p><strong>{{ message }}</strong></p>{% endfor %}
+
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input name="name" placeholder="New category" required>
+    <button name="action" value="add">Add</button>
+  </form>
+
+  {% for c in categories %}
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="id" value="{{ c.id }}">
+    <p><input name="name" value="{{ c.name }}" required>
+      ({{ "Active" if c.active else "Deactivated" }})</p>
+    <button name="action" value="rename">Save name</button>
+    <button name="action" value="up" title="Move up" aria-label="Move up">&#8593;</button>
+    <button name="action" value="toggle">{{ "Deactivate" if c.active else "Reactivate" }}</button>
+  </form>
+  {% endfor %}
+  <a href="{{ url_for('dashboard') }}">Back to dashboard</a>
+</section>
+{% endblock %}

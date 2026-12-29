@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h1>{{ voting_status() }}</h1>
+  {% for m in get_flashed_messages() %}<p>{{ m }}</p>{% endfor %}
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <button class="button" name="action" value="open">Open voting</button>
+    <button class="button" name="action" value="close">Close voting</button>
+    <p>Automatic closing (leave empty for none)<br>
+      <input type="datetime-local" name="closes_at" value="{{ closes_at }}"></p>
+    <button class="button" name="action" value="schedule">Save closing time</button>
+  </form>
+  <a href="{{ url_for('dashboard') }}">Back to dashboard</a>
+</section>
+{% endblock %}

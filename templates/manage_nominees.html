@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h1>Manage nominees</h1>
+  {% for message in get_flashed_messages() %}<p><strong>{{ message }}</strong></p>{% endfor %}
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <p><input name="name" placeholder="Full name" required></p>
+    <p><input name="code" placeholder="Code, e.g. BC03" required></p>
+    <p><select name="category">
+      {% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+    </select></p>
+    <p><input type="file" name="photo" accept="image/*" required></p>
+    <button class="button">Add nominee</button>
+  </form>
+
+  {% for n in nominees %}
+  <form method="post" action="{{ url_for('toggle_nominee', nominee_id=n.id) }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <p>{{ n.code }}: {{ n.name }} ({{ "Active" if n.active else "Withdrawn" }})
+    <button>{{ "Withdraw" if n.active else "Reactivate" }}</button>
+    <a href="{{ url_for('edit_nominee', nominee_id=n.id) }}">Edit</a></p>  </form>
+  {% endfor %}
+  <a href="{{ url_for('dashboard') }}">Back to dashboard</a>
+</section>
+{% endblock %}

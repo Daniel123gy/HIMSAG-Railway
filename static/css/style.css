@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Montserrat:wght@800;900&family=Poppins:wght@400;600&display=swap');
+:root { --wine: #72243D; --wine-dark: #4A1427; --gold: #C6A13B;
+        --gold-light: #F3DE9A; --white: #FFFFFF; --ink: #2B1D22; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--white); color: var(--ink);
+       font-family: Poppins, Arial, sans-serif; line-height: 1.6; text-align: center; }
+h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif;
+             color: var(--wine); line-height: 1.15; }
+h1 { font-size: 2.4rem; }
+section { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+
+header { padding: 10px; border-bottom: 3px solid var(--gold); }
+header img { width: 100px; }
+nav a { display: inline-block; padding: 10px 14px; color: var(--wine);
+        font-weight: 600; text-decoration: none; border-bottom: 2px solid transparent; }
+nav a:hover { border-color: var(--gold); }
+
+/* Homepage welcome area */
+.hero { max-width: none; padding: 56px 16px; color: var(--white);
+        background: radial-gradient(circle at top, var(--wine), var(--wine-dark));
+        border-bottom: 6px double var(--gold); }
+.hero h1 { font-size: 2.8rem; margin-top: 0;
+    background: linear-gradient(100deg, var(--gold) 35%, var(--white) 50%, var(--gold) 65%);
+    background-size: 250% 100%; -webkit-background-clip: text; background-clip: text;
+    color: transparent; animation: shine 2.5s ease-out both; }
+@keyframes shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* Buttons */
+button, .button { font: 600 1rem Poppins, Arial, sans-serif; cursor: pointer;
+    background: var(--wine); color: var(--white); border: 2px solid var(--wine);
+    border-radius: 30px; padding: 8px 18px; transition: transform .15s, background .2s; }
+.button { display: block; max-width: 320px; margin: 12px auto; padding: 12px 24px;
+          text-decoration: none; }
+button:hover, .button:hover { background: var(--wine-dark); }
+button:active, .button:active { transform: scale(.96); }
+.hero .button { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.hero .button.outline { background: transparent; color: var(--gold-light); }
+
+/* Categories and nominee cards */
+summary { cursor: pointer; padding: 14px; margin-bottom: 14px; border-radius: 10px;
+          background: var(--wine); color: var(--gold-light); font-weight: 600; }
+details[open] summary ~ * { animation: reveal .35s ease-out; }
+@keyframes reveal { from { opacity: 0; transform: translateY(-8px); } }
+.card { max-width: 420px; margin: 0 auto 22px; padding: 16px; background: var(--white);
+        border: 1px solid var(--gold); border-top: 6px solid var(--gold);
+        border-radius: 14px; }
+.card img { width: 100%; max-width: 260px; border-radius: 10px; }
+
+/* Forms, notices and footer */
+input, select { font: inherit; padding: 10px; max-width: 100%;
+                border: 1px solid var(--gold); border-radius: 8px; }
+input:focus, select:focus, button:focus-visible, a:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--gold); outline-offset: 2px; }
+.notice { margin: 24px 16px; border: 2px solid var(--gold); border-radius: 12px; }
+footer { background: var(--wine-dark); color: var(--gold-light); padding: 22px;
+         font-size: .85rem; }
+
+@media (min-width: 700px) {
+  .notice { margin: 24px auto; }
+  .hero h1 { font-size: 4rem; }
+  .hero .button { display: inline-block; min-width: 240px; margin: 8px; }
+}
+
+/* Turn off movement for people who ask their phone for less motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* Category bars: wine gradient with a gold border */
+summary {
+  background: linear-gradient(135deg, #4A1427, #8E3150, #4A1427);
+  border: 2px solid var(--gold);
+  color: var(--white);
+  font-size: 1.2rem;
+}
+summary:hover { border-color: var(--gold-light); }
+
+/* Photo behind a see-through wine layer */
+.hero {
+  background-image:
+        linear-gradient(rgba(114, 36, 61, 0.88), rgba(74, 20, 39, 0.94)),
+    url('../images/hero.jpg');
+  background-size: cover;          /* fill the box without stretching */
+  background-position: center 30%; /* which part stays in view */
+  background-repeat: no-repeat;
+}
+
+/* Homepage title in bold Montserrat */
+.hero h1 {
+  font-family: Montserrat, Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 8vw, 3.6rem);
+}
+
+/* Footer links and developer credit */
+footer a { color: var(--white); overflow-wrap: anywhere; }
+.developer { border-top: 1px solid var(--gold); max-width: 420px;
+             margin: 16px auto 0; padding-top: 14px; }
+
+.terms-link { background: none; border: none; text-decoration: underline; }
+dialog { width: 92%; max-width: 600px; max-height: 85vh; text-align: left;
+         border: 3px solid var(--gold); border-radius: 14px; padding: 20px; }
+dialog::backdrop { background: rgba(43, 29, 34, 0.7); }
+
+/* Green: Vote, Proceed to payment and Log in */
+.card .button,
+form:has(#votes) .button,
+form:has(input[name="password"]) .button {
+  background: #1E7B3A;
+  border-color: #1E7B3A;
+  color: var(--white);
+}
+.card .button:hover,
+form:has(#votes) .button:hover,
+form:has(input[name="password"]) .button:hover {
+  background: #155C2B;
+  border-color: #155C2B;
+}
+
+/* Red: Log out */
+form[action="/admin/logout"] .button,
+form[action="/admin/logout"] .button:hover {
+  background: #B3261E;
+  border-color: #B3261E;
+}
+
+/* ===== Admin buttons ===== */
+body.admin main button,
+body.admin main .button {
+  background: linear-gradient(180deg, #8A3150, #6B2138); color: #fff;
+  border: 1px solid #5A1A2E; border-radius: 8px; padding: 10px 18px;
+  font-weight: 600; box-shadow: 0 2px 5px rgba(43,29,34,.2);
+  transition: transform .15s, box-shadow .15s, filter .15s; }
+body.admin main button:hover,
+body.admin main .button:hover {
+  transform: translateY(-2px); filter: brightness(1.1);
+  box-shadow: 0 6px 14px rgba(43,29,34,.25); }
+body.admin main button:active,
+body.admin main .button:active { transform: translateY(0) scale(.97); box-shadow: none; }
+
+/* Secondary actions: white with a border */
+body.admin main button[value="up"],
+body.admin main button[value="rename"],
+body.admin main button[value="toggle"],
+body.admin main form[action$="/toggle"] button,
+body.admin main table button {
+  background: #fff; color: #72243D; border-color: #C6A13B; }
+
+/* Green: go ahead. Red: stop or leave */
+body.admin main button[value="open"],
+body.admin main form:has(input[name="password"]) .button {
+  background: linear-gradient(180deg, #25904A, #1B6E35); border-color: #155C2B; }
+body.admin main button[value="close"],
+body.admin main form[action="/admin/logout"] .button {
+  background: linear-gradient(180deg, #C9362D, #A3211A); border-color: #8C1C16; }
+
+/* Dashboard menu: cards with an arrow */
+body.admin main a.button[href^="/admin/"]:not([href$="download"]) {
+  display: flex; justify-content: space-between; max-width: 360px;
+  background: #fff; color: #72243D; text-align: left;
+  border: 1px solid #E6D7A8; border-left: 6px solid #C6A13B; padding: 16px 20px; }
+body.admin main a.button[href^="/admin/"]:not([href$="download"])::after { content: "→"; }
+
+/* Social media icons */
+.social { display: flex; justify-content: center; flex-wrap: wrap;
+          gap: 14px; margin-top: 18px; }
+.social a { width: 44px; height: 44px; display: flex; align-items: center;
+            justify-content: center; border: 1px solid var(--gold);
+            border-radius: 50%; color: var(--gold-light); font-size: 1.2rem;
+            transition: transform .2s, background .2s, color .2s; }
+.social a:hover, .social a:focus-visible {
+    transform: translateY(-3px); background: var(--gold); color: var(--wine-dark); }
+
+/* Gold glow instead of a gold border */
+.show .window,
+.notice {
+  border: none;
+  box-shadow: 0 0 6px rgba(198, 161, 59, .9),
+              0 0 20px rgba(198, 161, 59, .65);
+}
+
+/* Green when voting is open, red when closed */
+.is-open { color: #1E7B3A; }
+.is-closed { color: #B3261E; }

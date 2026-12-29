@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h1>{{ voting_status() }}</h1>
+  <a class="button" href="{{ url_for('results') }}">See results</a>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>HIMSAG Dinner and Awards</h1>
+  <p>A night to celebrate the students who make our association shine.</p>
+  <a class="button" href="{{ url_for('nominees') }}">View nominees and vote</a>
+  <a class="button outline" href="{{ url_for('results') }}">See results</a>
+</section>
+
+<section class="notice">
+  <h2><strong><span class="{{ 'is-open' if 'open' in voting_status() else 'is-closed' }}">{{ voting_status() }}</span></strong></h2>
+  <p>{{ announcement }}</p>
+</section>
+
+{% include "winners.html" %}
+
+<section>
+  <h2>Why these awards</h2>
+  <p>They recognise talent, creativity and achievement among HIM students.</p>
+  <h2>Fair voting</h2>
+  <p>GH₵1 is one vote. Only payments that have been verified will be counted.</p>
+</section>
+{% endblock %}

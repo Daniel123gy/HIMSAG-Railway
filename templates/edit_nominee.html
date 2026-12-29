@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h1>Edit {{ person.code }}</h1>
+  {% for message in get_flashed_messages() %}<p><strong>{{ message }}</strong></p>{% endfor %}
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <p><input name="name" value="{{ person.name }}" required></p>
+    <p><select name="category">
+      {% for c in categories %}
+      <option value="{{ c.id }}" {% if c.id == person.category_id %}selected{% endif %}>{{ c.name }}</option>
+      {% endfor %}
+    </select></p>
+    <p>New photo (optional): <input type="file" name="photo" accept="image/*"></p>
+    <button class="button">Save changes</button>
+  </form>
+  <a href="{{ url_for('manage_nominees') }}">Cancel</a>
+</section>
+{% endblock %}

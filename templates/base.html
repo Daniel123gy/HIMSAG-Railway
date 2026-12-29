@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HIMSAG Dinner and Awards</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+  <script>
+    document.addEventListener("submit", function (e) {
+      const text = e.submitter ? e.submitter.textContent.trim() : "";
+      if (["Withdraw", "Deactivate", "Close voting"].includes(text)
+          && !confirm(text + "?")) e.preventDefault();
+    });
+  </script>
+
+<body class="{{ 'admin' if request.path.startswith('/admin') }}">
+  <header>
+    <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="HIMSAG logo">
+    <nav>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('nominees') }}">Nominees</a>
+      <a href="{{ url_for('results') }}">Results</a>
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <p><button type="button" class="terms-link"
+        onclick="document.getElementById('terms').showModal()">Terms and Privacy Policy</button></p>
+
+    <p><strong>HIMSAG Dinner and Awards</strong><br>
+      Health Information Management Students’ Association of Ghana,<br>
+      College of Health, Yamfo</p>
+
+    <p>Enquiries and support (HIMSAG executives):<br>
+      <a href="tel:+233559886390">+233 559 886 390</a></p>
+
+    <p class="developer">Developed by <strong>Dani-Tech Solutions</strong><br>
+      <a href="mailto:danielgyamerah123@gmail.com">danielgyamerah123@gmail.com</a><br>
+      <a href="tel:+233257012991">Call</a> |
+      <a href="https://wa.me/233257012991">WhatsApp</a>: +233 257 012 991</p>
+
+       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <div class="social">
+      <a href="https://www.tiktok.com/@masked.dairies" target="_blank" rel="noopener" aria-label="TikTok">
+        <i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
+      <a href="https://www.facebook.com/share/1Ju65D4rcZ/" target="_blank" rel="noopener" aria-label="Facebook">
+        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+      <a href="https://www.instagram.com/danny_dustin1" target="_blank" rel="noopener" aria-label="Instagram">
+        <i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+      <a href="https://t.me/DannyDustin" target="_blank" rel="noopener" aria-label="Telegram">
+        <i class="fa-brands fa-telegram" aria-hidden="true"></i></a>
+    </div>
+    <p><strong>#MaskedDiaries</strong><br>
+      Designed &amp; Developed with Purpose | © 2026</p>
+  </footer>
+
+  <dialog id="terms">
+    <form method="dialog"><button>Close</button></form>
+    <h2>Terms and Privacy Policy</h2>
+
+    <h3>Voting</h3>
+    <ul>
+      <li>One vote costs GH₵1. You may buy several votes.</li>
+      <li>Only payments verified with Paystack are counted.</li>
+      <li>Vote counts are public. Refresh the Results page to update them.</li>
+      <li>New votes are not accepted after closing. A payment started before closing may still be counted if completed afterwards.</li>
+      <li>Nominees with equal votes share a position. The executives will announce how a tie for winner is settled.</li>
+    </ul>
+
+    <h3>Payments and refunds</h3>
+    <ul>
+      <li>Payments are processed by Paystack.</li>
+      <li>Refunds are given for proven errors, such as a double charge.</li>
+      <li>There are no refunds for a change of mind.</li>
+      <li>Only full refunds are given. All votes from a refunded payment are removed.</li>
+    </ul>
+
+    <h3>Nominees</h3>
+    <ul>
+      <li>Only approved nominees are published, with their name, photo, code and category.</li>
+      <li>A withdrawn nominee no longer receives votes and is removed from public pages. Records are preserved, and the executives will decide on the votes and any refunds.</li>
+    </ul>
+
+    <h3>Your privacy</h3>
+    <ul>
+      <li>We record the reference, nominee, votes, amount, charges, status and date of each payment.</li>
+      <li>We do not ask voters for a name or email. Paystack collects the payment details it needs, such as your MoMo number or card.</li>
+      <li>A cookie protects forms and admin login. Our hosting and font providers may receive your IP address.</li>
+      <li>Authorised administrators can view payment records.</li>
+    </ul>
+
+    <h3>Contact</h3>
+    <p>For complaints, refunds or questions about your data, call the HIMSAG executives on +233 559 886 390.</p>
+  </dialog>
+</body>
+</html>
